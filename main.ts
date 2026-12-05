@@ -121,7 +121,10 @@ function assemble(
   if (hasCountedGrievance) score += 30;
   if (hasHandover) score += 20;
   if (hasSignoff) score += 10;
-  score -= line.length * 0.05;
+  // Two characters of slack are worth more than one point of part
+  // weight: a near-limit line must beat a tighter line on substance,
+  // not coast on length, so each character costs double the old rate.
+  score -= line.length * 0.1;
 
   return { line, score };
 }
